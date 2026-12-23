@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Logs</title>
+<link rel="stylesheet" href="logs.css">
+</head>
+<body>
+<div class="lw">
+  <header class="tb">
+    <i class="dot" id="dot"></i>
+    <div class="tt"><b id="name">Logs</b><span id="meta"></span></div>
+    <div class="sp"></div>
+    <button class="ib" id="pin" title="Immer im Vordergrund"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3zM12 15v6"/></svg></button>
+    <button class="wb" data-w="min" title="Minimieren"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="wb" data-w="max" title="Maximieren"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+    <button class="wb x" data-w="close" title="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+
+  <div class="bar">
+    <select id="file" title="Log-Datei"></select>
+    <div class="find">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input id="q" placeholder="Suchen (Enter: nächster Treffer)" autocomplete="off" spellcheck="false">
+      <span id="hits"></span>
+      <button class="mini" id="prev" title="Vorheriger Treffer (Umschalt + Enter)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="mini" id="next" title="Nächster Treffer (Enter)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="lv" id="lv">
+      <button data-lv="e" class="on" title="Fehler anzeigen">Fehler <em id="ce">0</em></button>
+      <button data-lv="w" class="on" title="Warnungen anzeigen">Warnungen <em id="cw">0</em></button>
+      <button data-lv="i" class="on" title="Info anzeigen">Info <em id="ci">0</em></button>
+      <button data-lv="d" title="Debug anzeigen">Debug <em id="cd">0</em></button>
+    </div>
+  </div>
+
+  <div class="bar b2">
+    <button class="tg" id="live" title="Automatisch mitscrollen"><svg viewBox="0 0 24 24"><path d="M12 4v13M6 12l6 6 6-6"/></svg>Mitscrollen</button>
+    <button class="tg" id="wrap" title="Lange Zeilen umbrechen"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h12a3 3 0 010 6h-4M14 16l-2 2 2 2M4 18h5"/></svg>Umbruch</button>
+    <button class="tg" id="ts" title="Zeilennummern"><svg viewBox="0 0 24 24"><path d="M5 6h2v12M4 18h4M12 7h8M12 12h8M12 17h8"/></svg>Nummern</button>
+    <div class="fs"><button class="mini" id="fsm" title="Schrift kleiner">A−</button><span id="fsv">12</span><button class="mini" id="fsp" title="Schrift größer">A+</button></div>
+    <div class="sp"></div>
+    <button class="ab" id="clear" title="Ansicht leeren (nur Live-Ausgabe)">Leeren</button>
+    <button class="ab" id="copy" title="Sichtbare Zeilen kopieren">Kopieren</button>
+    <button class="ab" id="copyerr" title="Nur Fehler kopieren">Fehler kopieren</button>
+    <button class="ab" id="folder" title="Log-Ordner öffnen">Ordner</button>
+    <button class="ab" id="crash" title="Crash-Reports öffnen">Crash-Reports</button>
+  </div>
+
+  <div id="ana" class="ana" hidden></div>
+  <pre id="out" class="out" tabindex="0"></pre>
+  <button id="jump" class="jump" hidden>Neue Zeilen <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+
+  <footer class="st"><span id="stl">Bereit</span><span id="str"></span></footer>
+</div>
+<script src="logs.js"></script>
+</body>
+</html>

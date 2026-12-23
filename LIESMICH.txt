@@ -1,0 +1,5 @@
+SaphirMod · Liquid Glass (V4) + Glass-Sounds
+Dateien in den SaphirMod-Ordner kopieren (überschreiben), dann: npm start
+
+Einstellungen > Design > "V4 · Liquid Glass". Soundpaket "Passend zum Design" nutzt automatisch V4 · Glass.
+Hover-Sounds: Einstellungen > Soundpaket. Vorschau ohne Electron: preview/liquid-glass-preview.html

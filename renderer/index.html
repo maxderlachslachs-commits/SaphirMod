@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: https:; style-src 'self' 'unsafe-inline'">
+<title>SaphirMod</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- V4 Liquid Glass: Lichtbrechung am Glasrand (nur Chromium/Electron; Verschiebungskarte nur nach innen, damit nichts außerhalb gesampelt wird) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="lg-wide" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='64' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='rgb(255,0,0)'/%3E%3Cstop offset='.06' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='.94' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,0)'/%3E%3Cstop offset='.3' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='.7' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='256' height='64' fill='black'/%3E%3Crect width='256' height='64' fill='url(%23x)' style='mix-blend-mode:screen'/%3E%3Crect width='256' height='64' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lg-box" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='rgb(255,0,0)'/%3E%3Cstop offset='.2' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='.8' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,0)'/%3E%3Cstop offset='.2' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='.8' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' fill='black'/%3E%3Crect width='96' height='96' fill='url(%23x)' style='mix-blend-mode:screen'/%3E%3Crect width='96' height='96' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="app">
+  <div id="bgimg"></div>
+  <div id="bgdim"></div>
+  <div id="v2bg" aria-hidden="true"><i></i></div>
+  <div class="v2bar drag"><span>SaphirMod <small id="ver2"></small></span></div>
+  <div class="fx" aria-hidden="true"><i></i><i></i></div>
+  <aside id="side"><span id="navind"></span><div id="navlist"></div></aside>
+  <aside id="dock" aria-label="Konto und zuletzt gespielt"><div id="dock-acc"></div><div id="dock-last"></div></aside>
+  <header class="drag">
+    <div class="left nodrag">
+      <button id="hback" class="hbtn" title="Zurück" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="hfwd" class="hbtn" title="Vorwärts" disabled><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <img id="applogo" class="applogo" alt="" hidden>
+      <h1><span class="h1n"><b class="h1a">Saphir</b><span class="h1b">Mod</span></span><small id="ver"></small></h1>
+      <nav id="topnav" class="topnav"></nav>
+    </div>
+    <div class="right nodrag">
+      <button id="setbtn" class="hbtn" title="Einstellungen" data-go="settings"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M19.4 13.5a7.6 7.6 0 000-3l2-1.6-2-3.4-2.4.9a7.5 7.5 0 00-2.6-1.5L14 2.4h-4l-.4 2.5A7.5 7.5 0 007 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 000 3l-2 1.6 2 3.4 2.4-.9a7.5 7.5 0 002.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 002.6-1.5l2.4.9 2-3.4z"/></svg></button>
+      <button id="fbtn" class="hbtn" title="Freunde"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2.2.7 3.5 2.6 3.5 5.5"/></svg></button>
+      <button id="runchip" class="chip sm btn" title="Laufende Instanzen (Rechtsklick: alle beenden)"><i class="dot"></i><span>Keine Instanz</span></button>
+      <button id="acct" class="chip sm btn" data-menu-anchor="1"><canvas id="acct-av" width="20" height="20"></canvas><span id="acct-name">Anmelden</span><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button>
+      <button id="min" class="win" title="Minimieren"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="max" class="win" title="Maximieren"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+      <button id="close" class="win x" title="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <footer><span id="status">Bereit</span><span id="hintkeys">Strg + K  Suche</span><div id="prog"><i></i></div></footer>
+</div>
+
+<div id="setscrim" class="hide"></div>
+<aside id="setpanel" class="hide" aria-label="Einstellungen">
+  <div id="setbody"></div>
+  <div class="spfoot"><button class="chip play" id="sp-done">Fertig</button><button class="chip btn" id="sp-reset">Spiel zurücksetzen</button></div>
+</aside>
+
+<aside id="social" class="closed">
+  <div class="sochead"><h3>Freunde</h3><button id="soc-close" class="win" title="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="socme"><canvas id="soc-av" width="40" height="40"></canvas><div><b id="soc-name">Nicht angemeldet</b><span id="soc-sub">Lokale Freundesliste</span></div></div>
+  <div class="soctabs"><button id="soc-add" class="soctab"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6 1.4 0 2.6.3 3.6.9M18 13v6M15 16h6"/></svg>Hinzufügen</button><button id="soc-ref" class="soctab"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>Aktualisieren</button><button id="soc-copy" class="soctab"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Kopieren</button></div>
+  <div id="soc-addrow" class="hide"><input id="soc-in" class="search" placeholder="Name, mehrere mit Komma" maxlength="240" autocomplete="off" spellcheck="false"><button id="soc-go" class="chip play sm">OK</button></div>
+  <input id="soc-q" class="search" placeholder="Freunde, Server oder Notizen suchen" autocomplete="off">
+  <div id="soc-list"></div>
+  <p class="socnote">Klicke auf einen Freund für Server, Notiz und Skin. „Online“ erscheint, wenn der eingetragene Server seine Spielerliste zeigt.</p>
+</aside>
+
+<div id="modal" class="hide">
+  <div class="dlg">
+    <h2>Neues Modpack</h2>
+    <label>Name<input id="m-name" class="search" placeholder="Mein Modpack" maxlength="40" autocomplete="off" spellcheck="false"></label>
+    <label>Minecraft-Version<select id="m-ver" class="chip"></select></label>
+    <div class="lbl">Loader</div>
+    <div class="seg" id="m-loader">
+      <button data-loader="fabric">Fabric</button>
+      <button data-loader="forge">Forge</button>
+      <button data-loader="neoforge">NeoForge</button>
+      <button data-loader="quilt">Quilt</button>
+      <button data-loader="vanilla">Vanilla</button>
+    </div>
+    <div class="lbl">Cover (optional)</div>
+    <div class="covpick"><button id="m-cover" class="chip btn sm">Bild wählen</button><span id="m-covname">Kein Bild</span></div>
+    <div class="row">
+      <button id="m-cancel" class="chip btn">Abbrechen</button>
+      <button id="m-ok" class="chip play">Erstellen</button>
+    </div>
+  </div>
+</div>
+
+<div id="rmodal" class="hide">
+  <div class="dlg">
+    <h2>Modpack umbenennen</h2>
+    <label>Name<input id="r-name" class="search" maxlength="40" autocomplete="off" spellcheck="false"></label>
+    <div class="row">
+      <button id="r-cancel" class="chip btn">Abbrechen</button>
+      <button id="r-ok" class="chip play">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div id="imodal" class="hide">
+  <div class="dlg">
+    <h2>CurseForge-Code importieren</h2>
+    <label>Profil-Code<input id="i-code" class="search" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Code aus der CurseForge-App einfügen"></label>
+    <p class="hint" style="margin:0">CurseForge-App › Profil › Teilen › Code erzeugen. Codes sind 7 Tage gültig. API-Key nötig (Einstellungen › CurseForge).</p>
+    <div class="row">
+      <button id="i-cancel" class="chip btn">Abbrechen</button>
+      <button id="i-ok" class="chip play">Importieren</button>
+    </div>
+  </div>
+</div>
+
+<div id="limodal" class="hide"><div class="dlg wide" id="libox"></div></div>
+
+<div id="pmodal" class="hide"><div class="dlg wide" id="pbox"></div></div>
+
+<div id="cmodal" class="hide">
+  <div class="dlg">
+    <h2 id="c-title">Bestätigen</h2>
+    <p id="c-text" class="hint"></p>
+    <div class="row">
+      <button id="c-no" class="chip btn">Abbrechen</button>
+      <button id="c-yes" class="chip danger">Löschen</button>
+    </div>
+  </div>
+</div>
+
+<div id="mh3modal" class="hide">
+  <div class="dlg">
+    <h2>MH3 updaten</h2>
+    <p class="hint">Mods und FancyMenu werden von mods.lachscloud.de synchronisiert.</p>
+    <div class="lbl">Variante</div>
+    <div class="seg" id="mh3-variant">
+      <button data-mh3variant="highend" class="on">Highend</button>
+      <button data-mh3variant="lowend">Lowend</button>
+    </div>
+    <div id="mh3-progress" class="hide" style="margin-top:12px">
+      <p class="hint" id="mh3-status">…</p>
+      <div class="progress" style="height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden"><div id="mh3-bar" style="height:100%;width:0%;background:#4ade80;transition:width .2s"></div></div>
+      <div id="mh3-log" style="margin-top:8px;max-height:160px;overflow:auto;font-size:12px;opacity:.8"></div>
+    </div>
+    <div class="row">
+      <button id="mh3-cancel" class="chip btn">Abbrechen</button>
+      <button id="mh3-start" class="chip play">Starten</button>
+    </div>
+  </div>
+</div>
+
+<div id="pal" class="hide">
+  <div class="palbox">
+    <input id="pal-q" placeholder="Seite, Modpack oder Befehl suchen…" autocomplete="off" spellcheck="false">
+    <div id="pal-list"></div>
+    <div class="palfoot"><span>↑ ↓ wählen</span><span>Enter öffnen</span><span>Esc schließen</span></div>
+  </div>
+</div>
+
+<div id="drop"><div><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><b>Modpack hier ablegen</b><span>.mrpack (Modrinth) oder .zip (CurseForge)</span></div></div>
+<div id="toasts"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/marked.min.js"></script>
+<script src="ui.js"></script>
+<script src="feel.js"></script>
+<script src="extra.js"></script>
+<script src="friends.js"></script>
+<script src="pixler.js"></script>
+<script src="players.js"></script>
+<script src="instmenu.js"></script>
+<script src="worlds.js"></script>
+<script src="modtools.js"></script>
+<script src="imports.js"></script>
+<script src="project.js"></script>
+<script src="fonts.js"></script>
+<script src="i18n.js"></script>
+<script src="accounts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

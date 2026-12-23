@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.opencode/
+data/
+*.log
+package-lock.json
